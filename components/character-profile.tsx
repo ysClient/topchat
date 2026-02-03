@@ -70,7 +70,7 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
 
       {/* Grid Layout for Details & Reviews */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         {/* Main Content: About */}
         <div className="md:col-span-2 flex flex-col gap-8">
           <section>
@@ -86,10 +86,10 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
 
           <section>
             <div className="flex items-center justify-between mb-4">
-               <h2 className="text-xl font-bold">리뷰 ({character.reviews.length})</h2>
-               <Button variant="ghost" className="text-muted-foreground">더보기</Button>
+              <h2 className="text-xl font-bold">리뷰 ({character.reviews.length})</h2>
+              <Button variant="ghost" className="text-muted-foreground">더보기</Button>
             </div>
-            
+
             <div className="flex flex-col gap-4">
               {character.reviews.length > 0 ? (
                 character.reviews.map((review) => (
@@ -106,9 +106,9 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
                         </div>
                         <div className="flex text-yellow-500">
                           {Array.from({ length: 5 }).map((_, i) => (
-                            <Star 
-                              key={i} 
-                              className={`h-3 w-3 ${i < review.rating ? "fill-current" : "text-muted-foreground/30"}`} 
+                            <Star
+                              key={i}
+                              className={`h-3 w-3 ${i < review.rating ? "fill-current" : "text-muted-foreground/30"}`}
                             />
                           ))}
                         </div>
@@ -128,21 +128,21 @@ export function CharacterProfile({ character }: CharacterProfileProps) {
 
         {/* Sidebar: Recommended / Stats or Ads */}
         <div className="flex flex-col gap-6">
-             <Card>
-                <CardHeader>
-                    <CardTitle className="text-base">정보</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4 text-sm">
-                    <div className="flex justify-between">
-                        <span className="text-muted-foreground">장르</span>
-                        <span className="font-medium">{character.title.match(/\[(.*?)\]/)?.[1] || "기타"}</span>
-                    </div>
-                    <div className="flex justify-between">
-                        <span className="text-muted-foreground">마지막 업데이트</span>
-                        <span className="font-medium">{character.time}</span>
-                    </div>
-                </CardContent>
-             </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">정보</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">장르</span>
+                <span className="font-medium">{character.title.match(/\[(.*?)\]/)?.[1] || "기타"}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">마지막 업데이트</span>
+                <span className="font-medium">{character.time}</span>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
       </div>

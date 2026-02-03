@@ -44,7 +44,7 @@ export default function ExplorePage() {
   return (
     <div className="flex flex-col h-full bg-background">
       {/* Sticky Header with Search */}
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b px-4 py-3 space-y-3">
+      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b px-4 py-3 space-y-3">
         <h1 className="text-xl font-bold px-1">탐색</h1>
         <SearchBar value={query} onChange={setQuery} />
         
