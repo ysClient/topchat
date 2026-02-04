@@ -6,6 +6,7 @@ import {
   GenreShowcase,
   AllCharacters,
   CTASection,
+  SkeletonSection,
 } from "@/components/home"
 
 export default function Home() {
@@ -22,6 +23,9 @@ export default function Home() {
 
       {/* All Characters Grid */}
       <AllCharacters />
+
+      {/* Skeleton Section (API 로딩 데모) */}
+      <SkeletonSection />
 
       {/* Create Character CTA */}
       <CTASection />

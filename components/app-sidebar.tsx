@@ -31,6 +31,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Icons } from "@/components/icons";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -68,6 +69,23 @@ const recentChats = [
   { id: "luciel", name: "루시엘", image: "2", lastMsg: "마력이..." },
   { id: "kim-do-yoon", name: "김도윤", image: "3", lastMsg: "집에 가?" },
 ];
+
+// 스켈레톤 아이템 컴포넌트
+function RecentChatSkeleton({ collapsed }: { collapsed: boolean }) {
+  return (
+    <SidebarMenuItem>
+      <div className="flex items-center gap-3 px-2 h-14 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+        <Skeleton className="h-9 w-9 rounded-full flex-shrink-0 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8" />
+        {!collapsed && (
+          <div className="flex flex-col gap-1.5 flex-1 overflow-hidden">
+            <Skeleton className="h-3.5 w-20" />
+            <Skeleton className="h-3 w-28" />
+          </div>
+        )}
+      </div>
+    </SidebarMenuItem>
+  );
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { setTheme, theme } = useTheme();
@@ -184,6 +202,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-1 group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:items-center">
+              {/* 실제 채팅 데이터 */}
               {recentChats.map((chat) => (
                 <SidebarMenuItem key={chat.id}>
                   <SidebarMenuButton
@@ -216,6 +235,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+
+              {/* 스켈레톤 로딩 (API 로딩 시뮬레이션) */}
+              <RecentChatSkeleton collapsed={!open} />
+              <RecentChatSkeleton collapsed={!open} />
+              <RecentChatSkeleton collapsed={!open} />
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
