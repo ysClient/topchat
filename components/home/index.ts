@@ -1,0 +1,5 @@
+export { CinematicHero } from "./cinematic-hero"
+export { TrendingSection } from "./trending-section"
+export { GenreShowcase } from "./genre-showcase"
+export { AllCharacters } from "./all-characters"
+export { CTASection } from "./cta-section"

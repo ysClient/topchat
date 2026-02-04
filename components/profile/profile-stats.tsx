@@ -38,7 +38,7 @@ interface StatItemProps {
 function StatItem({ icon: Icon, value, label, hasBorder }: StatItemProps) {
   return (
     <div className={`text-center ${hasBorder ? "border-x border-border/50" : ""}`}>
-      <div className="flex items-center justify-center gap-1 text-2xl font-bold text-primary">
+      <div className="flex items-center justify-center gap-1 text-2xl font-bold text-foreground">
         <Icon className="h-5 w-5" />
         {value}
       </div>

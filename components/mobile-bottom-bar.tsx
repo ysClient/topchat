@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Icons } from "@/components/icons"
 import { Plus, Sparkles, MessageCirclePlus } from "lucide-react"
@@ -35,24 +35,25 @@ const navItems = [
   },
 ]
 
-const fabMenuItems = [
-  {
-    title: "새 채팅",
-    icon: MessageCirclePlus,
-    color: "bg-blue-500",
-    action: () => console.log("New chat")
-  },
-  {
-    title: "캐릭터 만들기",
-    icon: Sparkles,
-    color: "bg-purple-500",
-    action: () => console.log("Create character")
-  },
-]
-
 export function MobileBottomBar() {
   const pathname = usePathname()
+  const router = useRouter()
   const [fabOpen, setFabOpen] = React.useState(false)
+
+  const fabMenuItems = [
+    {
+      title: "새 채팅",
+      icon: MessageCirclePlus,
+      color: "bg-foreground/80",
+      action: () => router.push("/chats")
+    },
+    {
+      title: "캐릭터 만들기",
+      icon: Sparkles,
+      color: "bg-primary",
+      action: () => router.push("/create")
+    },
+  ]
 
   return (
     <>
@@ -130,8 +131,8 @@ export function MobileBottomBar() {
                   onClick={() => setFabOpen(!fabOpen)}
                   className={cn(
                     "relative -mt-5 w-14 h-14 rounded-full",
-                    "bg-primary",
-                    "shadow-lg shadow-primary/25",
+                    "bg-foreground",
+                    "shadow-lg shadow-foreground/15",
                     "flex items-center justify-center",
                     "border-4 border-background",
                     "active:scale-95 transition-transform"
@@ -141,7 +142,7 @@ export function MobileBottomBar() {
                     animate={{ rotate: fabOpen ? 45 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Plus className="w-7 h-7 text-primary-foreground" strokeWidth={2.5} />
+                    <Plus className="w-7 h-7 text-background" strokeWidth={2.5} />
                   </motion.div>
                 </button>
               )
@@ -163,13 +164,13 @@ export function MobileBottomBar() {
                 <Icon
                   className={cn(
                     "w-6 h-6 transition-colors",
-                    isActive ? "text-primary" : "text-muted-foreground"
+                    isActive ? "text-foreground" : "text-muted-foreground"
                   )}
                 />
                 <span
                   className={cn(
                     "text-[10px] mt-1 transition-colors",
-                    isActive ? "text-primary font-semibold" : "text-muted-foreground"
+                    isActive ? "text-foreground font-semibold" : "text-muted-foreground"
                   )}
                 >
                   {item.title}

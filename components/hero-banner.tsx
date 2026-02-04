@@ -74,15 +74,15 @@ export function HeroBanner() {
                   
                   {/* Background Decoration */}
                   <div className="absolute inset-0 opacity-20 bg-[url('/file.svg')] bg-cover mix-blend-overlay"></div>
-                  <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/5 blur-3xl animate-pulse"></div>
-                  <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-black/20 blur-3xl"></div>
+                  <div className="absolute -top-12 -right-12 md:-top-24 md:-right-24 h-48 w-48 md:h-64 md:w-64 lg:h-80 lg:w-80 rounded-full bg-white/5 blur-3xl animate-pulse"></div>
+                  <div className="absolute -bottom-12 -left-12 md:-bottom-24 md:-left-24 h-48 w-48 md:h-64 md:w-64 lg:h-80 lg:w-80 rounded-full bg-black/20 blur-3xl"></div>
 
-                  <div className="relative flex flex-col md:flex-row items-center justify-between p-8 md:p-12 lg:p-16 gap-8 md:gap-12 min-h-[400px]">
+                  <div className="relative flex flex-col md:flex-row items-center justify-between p-6 md:p-12 lg:p-16 gap-6 md:gap-12 min-h-75 md:min-h-100 lg:min-h-112.5">
                     
                     {/* Text Content */}
                     <div className="flex-1 space-y-6 text-center md:text-left z-10 max-w-2xl">
                         <div className="space-y-4">
-                            <Badge variant="outline" className={`w-fit mx-auto md:mx-0 border-white/20 text-white/90 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs tracking-wider uppercase font-semibold ${banner.accent}`}>
+                            <Badge variant="outline" className={`w-fit mx-auto md:mx-0 border-white/20 text-white/90 bg-white/10 backdrop-blur-md px-3 py-1 md:px-4 md:py-1.5 text-[11px] md:text-xs tracking-wider uppercase font-semibold ${banner.accent}`}>
                                 <Sparkles className="mr-1.5 h-3.5 w-3.5" />
                                 {banner.tag}
                             </Badge>
@@ -98,12 +98,12 @@ export function HeroBanner() {
                             {banner.description}
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                             <Button size="lg" className="h-12 px-8 bg-white text-black hover:bg-white/90 font-bold border-0 shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all hover:scale-105 active:scale-95 text-base rounded-full">
-                                <MessageCircle className="mr-2 h-5 w-5 fill-black" />
+                        <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start pt-4">
+                             <Button size="lg" className="h-11 md:h-12 lg:h-14 px-6 md:px-8 bg-white text-black hover:bg-white/90 font-bold border-0 shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all hover:scale-105 active:scale-95 text-sm md:text-base rounded-full">
+                                <MessageCircle className="mr-2 h-4 w-4 md:h-5 md:w-5 fill-black" />
                                 지금 대화하기
                              </Button>
-                             <Button size="lg" variant="outline" className="h-12 px-8 border-white/30 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm rounded-full text-base font-medium transition-all hover:border-white/50">
+                             <Button size="lg" variant="outline" className="bg-transparent h-11 md:h-12 lg:h-14 px-6 md:px-8 border-white/30 text-white hover:bg-white/10 hover:text-white backdrop-blur-sm rounded-full text-sm md:text-base font-medium transition-all hover:border-white/50">
                                 자세히 보기
                              </Button>
                         </div>
@@ -111,7 +111,7 @@ export function HeroBanner() {
 
                     {/* Image Area */}
                     <div className="relative flex-shrink-0 w-full md:w-auto flex justify-center md:justify-end mt-4 md:mt-0">
-                       <div className="relative h-72 w-72 md:h-96 md:w-96 rounded-full border-[6px] border-white/10 bg-gradient-to-b from-white/5 to-transparent overflow-hidden shadow-2xl shadow-black/50 group-hover/banner:scale-[1.02] transition-transform duration-700 ease-out">
+                       <div className="relative h-64 w-64 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full border-4 md:border-[6px] border-white/10 bg-linear-to-b from-white/5 to-transparent overflow-hidden shadow-2xl shadow-black/50 group-hover/banner:scale-[1.02] transition-transform duration-700 ease-out">
                           {/* Placeholder for character cut-out */}
                           <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                              <img 
@@ -134,17 +134,17 @@ export function HeroBanner() {
         
         {/* Navigation buttons - Styled distinctively from Filter arrows */}
         <div className="hidden md:flex opacity-0 group-hover/banner:opacity-100 transition-opacity duration-300">
-            <CarouselPrevious 
-                className="left-10 h-12 w-12 border-none bg-black/30 text-white hover:bg-black/50 hover:text-white backdrop-blur-md shadow-lg transition-all hover:scale-110" 
+            <CarouselPrevious
+                className="left-6 md:left-10 h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 border-none bg-black/30 text-white hover:bg-black/50 hover:text-white backdrop-blur-md shadow-lg transition-all hover:scale-110"
                 variant="ghost"
             >
-                <ArrowLeft className="h-6 w-6" />
+                <ArrowLeft className="h-5 w-5 md:h-6 md:w-6" />
             </CarouselPrevious>
-            <CarouselNext 
-                className="right-10 h-12 w-12 border-none bg-black/30 text-white hover:bg-black/50 hover:text-white backdrop-blur-md shadow-lg transition-all hover:scale-110" 
+            <CarouselNext
+                className="right-6 md:right-10 h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 border-none bg-black/30 text-white hover:bg-black/50 hover:text-white backdrop-blur-md shadow-lg transition-all hover:scale-110"
                 variant="ghost"
             >
-                <ArrowRight className="h-6 w-6" />
+                <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
             </CarouselNext>
         </div>
       </Carousel>

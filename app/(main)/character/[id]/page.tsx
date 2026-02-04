@@ -15,7 +15,7 @@ export default async function CharacterPage({ params }: PageProps) {
   }
 
   return (
-    <div className="container py-6">
+    <div className="container mx-auto py-6">
       <CharacterProfile character={character} />
     </div>
   )

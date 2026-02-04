@@ -42,20 +42,20 @@ export default function ExplorePage() {
   }, [query])
 
   return (
-    <div className="flex flex-col h-full bg-background">
+    <div className="flex flex-col h-full bg-background container mx-auto">
       {/* Sticky Header with Search */}
-      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b px-4 py-3 space-y-3">
-        <h1 className="text-xl font-bold px-1">탐색</h1>
+      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b px-4 md:px-6 py-3 space-y-3">
+        <h1 className="text-lg md:text-xl lg:text-2xl font-bold px-1">탐색</h1>
         <SearchBar value={query} onChange={setQuery} />
-        
+
         {/* Quick Tags - Only show when not searching */}
         {!query && (
             <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none mask-fade-right">
                 {tags.map(tag => (
-                    <Badge 
-                        key={tag} 
-                        variant="secondary" 
-                        className="flex-shrink-0 cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors py-1.5 px-3 font-normal"
+                    <Badge
+                        key={tag}
+                        variant="secondary"
+                        className="flex-shrink-0 cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors py-1 md:py-1.5 px-2.5 md:px-3 font-normal text-xs md:text-sm"
                         onClick={() => setQuery(tag)}
                     >
                         <Hash className="w-3 h-3 mr-1 opacity-50" />
@@ -71,31 +71,31 @@ export default function ExplorePage() {
             
             {/* Search Results View */}
             {query ? (
-                <div className="p-4 md:p-6">
+                <div className="p-4 md:p-6 lg:p-8">
                     {isLoading ? (
-                         <div className="flex flex-col items-center justify-center py-20 text-muted-foreground gap-2">
-                            <Loader2 className="h-6 w-6 animate-spin" />
-                            <span className="text-sm">검색중...</span>
+                         <div className="flex flex-col items-center justify-center py-16 md:py-20 text-muted-foreground gap-2">
+                            <Loader2 className="h-6 w-6 md:h-8 md:w-8 animate-spin" />
+                            <span className="text-xs md:text-sm">검색중...</span>
                          </div>
                     ) : searchResults.length > 0 ? (
-                        <div className="space-y-4">
-                            <p className="text-sm text-muted-foreground font-medium">
+                        <div className="space-y-3 md:space-y-4">
+                            <p className="text-xs md:text-sm text-muted-foreground font-medium">
                                 '{query}' 검색 결과 <span className="text-foreground">{searchResults.length}</span>건
                             </p>
-                            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                            <div className="grid grid-cols-2 gap-3 md:gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                                 {searchResults.map(char => (
                                     <CharacterCard key={char.id} character={char} />
                                 ))}
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-20 text-muted-foreground gap-4">
-                            <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center">
-                                <Frown className="h-8 w-8 opacity-50" />
+                        <div className="flex flex-col items-center justify-center py-16 md:py-20 text-muted-foreground gap-3 md:gap-4">
+                            <div className="h-14 w-14 md:h-16 md:w-16 rounded-full bg-muted flex items-center justify-center">
+                                <Frown className="h-7 w-7 md:h-8 md:w-8 opacity-50" />
                             </div>
                             <div className="text-center">
-                                <p className="font-medium">검색 결과가 없습니다</p>
-                                <p className="text-xs mt-1 text-muted-foreground/70">다른 키워드로 검색해보세요</p>
+                                <p className="font-medium text-sm md:text-base">검색 결과가 없습니다</p>
+                                <p className="text-[11px] md:text-xs mt-1 text-muted-foreground/70">다른 키워드로 검색해보세요</p>
                             </div>
                         </div>
                     )}

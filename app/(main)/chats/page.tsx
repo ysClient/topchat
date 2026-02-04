@@ -1,39 +1,35 @@
-"use client"
+"use client";
 
-import { useState, useMemo } from "react"
-import Link from "next/link"
-import { mockChats } from "@/lib/mock/chats"
-import { ChatList } from "@/components/chats"
-import { EmptyState } from "@/components/empty-state"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Search, MessageCirclePlus } from "lucide-react"
+import { useState, useMemo } from "react";
+import Link from "next/link";
+import { mockChats } from "@/lib/mock/chats";
+import { ChatList } from "@/components/chats";
+import { EmptyState } from "@/components/empty-state";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Search, MessageCirclePlus } from "lucide-react";
 
 export default function ChatsPage() {
-  const [searchQuery, setSearchQuery] = useState("")
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { pinnedChats, recentChats } = useMemo(() => {
-    const filtered = mockChats.filter(c =>
-      c.character.name.toLowerCase().includes(searchQuery.toLowerCase())
-    )
+    const filtered = mockChats.filter((c) =>
+      c.character.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    );
     return {
-      pinnedChats: filtered.filter(c => c.isPinned),
-      recentChats: filtered.filter(c => !c.isPinned),
-    }
-  }, [searchQuery])
+      pinnedChats: filtered.filter((c) => c.isPinned),
+      recentChats: filtered.filter((c) => !c.isPinned),
+    };
+  }, [searchQuery]);
 
-  const isEmpty = pinnedChats.length === 0 && recentChats.length === 0
+  const isEmpty = pinnedChats.length === 0 && recentChats.length === 0;
 
   return (
-    <div className="flex flex-col h-full bg-background">
+    <div className="flex flex-col h-full bg-background container mx-auto">
       {/* Header */}
-      <header className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b px-4 py-3">
+      <header className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b px-4 md:px-6 py-3">
         <div className="flex items-center justify-between mb-3">
-          <h1 className="text-xl font-bold">내 채팅</h1>
-          <Button size="sm" className="rounded-full gap-1.5">
-            <MessageCirclePlus className="h-4 w-4" />
-            <span className="hidden sm:inline">새 대화</span>
-          </Button>
+          <h1 className="text-lg md:text-xl lg:text-2xl font-bold">내 채팅</h1>
         </div>
 
         <SearchInput value={searchQuery} onChange={setSearchQuery} />
@@ -59,12 +55,12 @@ export default function ChatsPage() {
         </div>
       </ScrollArea>
     </div>
-  )
+  );
 }
 
 interface SearchInputProps {
-  value: string
-  onChange: (value: string) => void
+  value: string;
+  onChange: (value: string) => void;
 }
 
 function SearchInput({ value, onChange }: SearchInputProps) {
@@ -76,8 +72,8 @@ function SearchInput({ value, onChange }: SearchInputProps) {
         placeholder="캐릭터 이름으로 검색"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-10 pl-10 pr-4 rounded-xl bg-muted/50 border-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20"
+        className="w-full h-10 pl-10 pr-4 rounded-xl bg-muted/50 border border-transparent text-sm placeholder:text-muted-foreground focus:outline-none focus:border-border focus:bg-muted/70 transition-colors"
       />
     </div>
-  )
+  );
 }

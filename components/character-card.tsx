@@ -33,9 +33,9 @@ export function CharacterCard({ character, className }: CharacterCardProps) {
           </div>
 
           {/* Status Badge (Simulated) */}
-          <div className="absolute left-3 top-3 z-10">
-            <Badge variant="secondary" className="bg-background/80 backdrop-blur-md text-xs font-medium border-0 shadow-sm">
-              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-green-500"></span>
+          <div className="absolute left-2 md:left-3 top-2 md:top-3 z-10">
+            <Badge variant="secondary" className="bg-background/80 backdrop-blur-md text-[11px] md:text-xs font-medium border-0 shadow-sm px-2 md:px-2.5 py-0.5 md:py-1">
+              <span className="mr-1 md:mr-1.5 inline-block h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-green-500"></span>
               Online
             </Badge>
           </div>
@@ -44,40 +44,40 @@ export function CharacterCard({ character, className }: CharacterCardProps) {
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none" />
 
           {/* Content Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-            <div className="mb-2 flex items-center gap-2">
-              <Avatar className="h-6 w-6 border border-white/20">
+          <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 text-white">
+            <div className="mb-1.5 md:mb-2 flex items-center gap-1.5 md:gap-2">
+              <Avatar className="h-5 w-5 md:h-6 md:w-6 border border-white/20">
                 <AvatarImage src={`/avatars/${character.avatar}.png`} />
-                <AvatarFallback className="text-[10px] text-black bg-white">{character.name[0]}</AvatarFallback>
+                <AvatarFallback className="text-[9px] md:text-[10px] text-black bg-white">{character.name[0]}</AvatarFallback>
               </Avatar>
-              <span className="text-xs font-medium text-white/90 shadow-black drop-shadow-md">
+              <span className="text-[11px] md:text-xs font-medium text-white/90 shadow-black drop-shadow-md">
                 {character.name}
               </span>
               {genre && (
-                <Badge variant="outline" className="ml-auto border-white/30 text-[10px] text-white/80 hover:bg-white/10">
+                <Badge variant="outline" className="ml-auto border-white/30 text-[9px] md:text-[10px] text-white/80 hover:bg-white/10 px-1.5 md:px-2 py-0.5">
                   {genre}
                 </Badge>
               )}
             </div>
-            
-            <h3 className="line-clamp-1 text-lg font-bold text-white shadow-black drop-shadow-md mb-1">
+
+            <h3 className="line-clamp-1 text-base md:text-lg font-bold text-white shadow-black drop-shadow-md mb-1">
               {displayTitle}
             </h3>
-            
-            <p className="line-clamp-2 text-xs text-white/70 mb-3">
+
+            <p className="line-clamp-2 text-[11px] md:text-xs text-white/70 mb-2 md:mb-3">
               {character.description}
             </p>
 
             <div className="flex items-center justify-between opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                <div className="flex gap-1">
                   {character.tags.slice(0, 2).map(tag => (
-                      <span key={tag} className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white/80">
+                      <span key={tag} className="text-[9px] md:text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white/80">
                         #{tag}
                       </span>
                   ))}
                </div>
-               <div className="flex items-center gap-1 text-[10px] text-white/60">
-                 <MessageCircle className="h-3 w-3" />
+               <div className="flex items-center gap-1 text-[9px] md:text-[10px] text-white/60">
+                 <MessageCircle className="h-3 w-3 md:h-3.5 md:w-3.5" />
                  {new Intl.NumberFormat('ko-KR', { notation: "compact" }).format(character.views)}
                </div>
             </div>

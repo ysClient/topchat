@@ -22,10 +22,10 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col h-full bg-background">
       <ScrollArea className="flex-1">
-        <div className="pb-24">
+        <div className="pb-24 md:pb-20">
           <ProfileHeader user={mockUser} />
 
-          <div className="px-4 space-y-6">
+          <div className="px-4 md:px-6 lg:px-8 space-y-4 md:space-y-6 container mx-auto">
             <ProfileStats stats={mockUser.stats} />
 
             {!mockUser.isPremium && <PremiumBanner />}
@@ -46,27 +46,30 @@ interface ProfileTabsProps {
 function ProfileTabs({ activeTab, onTabChange }: ProfileTabsProps) {
   return (
     <Tabs value={activeTab} onValueChange={onTabChange}>
-      <TabsList className="w-full h-12 p-1 bg-muted/50 rounded-xl">
+      <TabsList className="w-full h-11 md:h- p-1 py-6 bg-muted/50 rounded-xl">
         <TabsTrigger
           value="favorites"
-          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm"
+          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm text-xs md:text-sm py-6"
         >
-          <Heart className="h-4 w-4 mr-2" />
-          즐겨찾기
+          <Heart className="h-3.5 w-3.5 md:h-4 md:w-4 mr-1.5 md:mr-2" />
+          <span className="hidden sm:inline">즐겨찾기</span>
+          <span className="sm:hidden">즐찾</span>
         </TabsTrigger>
         <TabsTrigger
           value="created"
-          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm"
+          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm text-xs md:text-sm py-6"
         >
-          <Sparkles className="h-4 w-4 mr-2" />
-          내 캐릭터
+          <Sparkles className="h-3.5 w-3.5 md:h-4 md:w-4 mr-1.5 md:mr-2" />
+          <span className="hidden sm:inline">내 캐릭터</span>
+          <span className="sm:hidden">캐릭터</span>
         </TabsTrigger>
         <TabsTrigger
           value="history"
-          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm"
+          className="flex-1 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm text-xs md:text-sm py-6"
         >
-          <BookOpen className="h-4 w-4 mr-2" />
-          히스토리
+          <BookOpen className="h-3.5 w-3.5 md:h-4 md:w-4 mr-1.5 md:mr-2" />
+          <span className="hidden sm:inline">히스토리</span>
+          <span className="sm:hidden">기록</span>
         </TabsTrigger>
       </TabsList>
 
@@ -99,7 +102,7 @@ function FavoritesTab() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 md:gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {mockFavoriteCharacters.map(char => (
         <CharacterCard key={char.id} character={char} />
       ))}
@@ -113,7 +116,7 @@ function CreatedTab() {
       <CreateCharacterButton />
 
       {mockCreatedCharacters.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {mockCreatedCharacters.map(char => (
             <CharacterCard key={char.id} character={char} />
           ))}

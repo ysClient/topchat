@@ -15,7 +15,8 @@ export interface Character {
   description: string;
   longDescription: string;
   avatar: string; // '1' - '5' for now
-  backgroundImage?: string; // New field for immersive background
+  thumbnailImage?: string; // 프로필/카드용 썸네일 이미지 (세로형 3:4)
+  backgroundImage?: string; // 상세페이지 배경용 대형 이미지 (가로형)
   views: number;
   time: string;
   tags: string[];
