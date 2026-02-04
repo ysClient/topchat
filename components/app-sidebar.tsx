@@ -33,6 +33,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Icons } from "@/components/icons";
+import { BusinessInfoModal } from "@/components/business-info-modal";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -304,6 +305,22 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </DropdownMenu>
           </SidebarMenuItem>
         </SidebarMenu>
+
+        {/* 사업자 정보 - 사이드바 펼쳐진 상태에서만 표시 */}
+        {open && (
+          <div className="mt-3 px-3 pb-2 space-y-2">
+            <SidebarSeparator className="opacity-50" />
+            <div className="pt-2 text-[10px] text-muted-foreground leading-relaxed">
+              <span>© TOPCOMEDIA Corp. All rights reserved.</span>
+              
+              <BusinessInfoModal>
+                <button className="mt-1 hover:text-foreground transition-colors underline underline-offset-2 text-[#3ea6ff]">
+                  사업자정보
+                </button>
+              </BusinessInfoModal>
+            </div>
+          </div>
+        )}
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

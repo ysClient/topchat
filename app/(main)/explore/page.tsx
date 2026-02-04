@@ -8,7 +8,16 @@ import { GenreSection } from "@/components/explore/genre-section"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { CharacterCard } from "@/components/character-card"
-import { Loader2, Hash, Frown } from "lucide-react"
+import { Loader2, Hash, Frown, ChevronRight } from "lucide-react"
+import Link from "next/link"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import { Button } from "@/components/ui/button"
 
 export default function ExplorePage() {
   const [query, setQuery] = useState("")
@@ -50,12 +59,12 @@ export default function ExplorePage() {
 
         {/* Quick Tags - Only show when not searching */}
         {!query && (
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none mask-fade-right">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
                 {tags.map(tag => (
                     <Badge
                         key={tag}
                         variant="secondary"
-                        className="flex-shrink-0 cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors py-1 md:py-1.5 px-2.5 md:px-3 font-normal text-xs md:text-sm"
+                        className="cursor-pointer hover:bg-primary/10 hover:text-primary transition-colors py-1 md:py-1.5 px-2 md:px-3 font-normal text-xs md:text-sm"
                         onClick={() => setQuery(tag)}
                     >
                         <Hash className="w-3 h-3 mr-1 opacity-50" />
@@ -66,7 +75,6 @@ export default function ExplorePage() {
         )}
       </div>
 
-      <ScrollArea className="flex-1">
         <div className="flex flex-col pb-20 pt-2">
             
             {/* Search Results View */}
@@ -122,28 +130,56 @@ export default function ExplorePage() {
                     />
 
                     {/* Banner or Ad Placeholder */}
-                    <div className="px-4 md:px-6 py-4">
-                        <div className="w-full h-32 rounded-2xl bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border border-primary/10 flex items-center justify-center relative overflow-hidden group cursor-pointer">
-                            <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                            <div className="text-center z-10">
-                                <p className="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-blue-500">
-                                    나만의 캐릭터 만들기
-                                </p>
-                                <p className="text-xs text-muted-foreground mt-1">
-                                    원하는 설정을 입력하고 바로 대화를 시작하세요
-                                </p>
+                    <div className="mx-4 md:mx-6 my-4 w-full max-w-full">
+                        <Link href="/create" className="">
+                            <div className="rounded-2xl bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border border-primary/10 flex items-center justify-center relative overflow-hidden group cursor-pointer p-5 md:p-8">
+                                <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <div className="text-center z-10">
+                                    <p className="font-bold text-sm md:text-lg bg-clip-text text-transparent bg-gradient-to-r from-pink-500 to-blue-500">
+                                        나만의 캐릭터 만들기
+                                    </p>
+                                    <p className="text-[10px] md:text-xs text-muted-foreground mt-1">
+                                        원하는 설정을 입력하고 바로 대화를 시작하세요
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        </Link>
                     </div>
 
-                    <GenreSection 
-                        title="에디터 추천 픽 🌟" 
-                        characters={[...characters].reverse()} 
-                    />
+                    {/* 에디터 추천 픽 - Carousel */}
+                    <section className="space-y-3 py-4">
+                        <div className="flex items-center justify-between px-4 md:px-6">
+                            <div>
+                                <h2 className="text-lg font-bold tracking-tight">에디터 추천 픽 🌟</h2>
+                            </div>
+                            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-primary gap-0.5">
+                                더보기 <ChevronRight className="w-3 h-3" />
+                            </Button>
+                        </div>
+
+                        <div className="px-4 md:px-6">
+                            <Carousel
+                                opts={{
+                                    align: "start",
+                                    loop: false,
+                                }}
+                                className="w-full"
+                            >
+                                <CarouselContent className="-ml-3">
+                                    {[...characters].reverse().map((char) => (
+                                        <CarouselItem key={char.id} className="pl-3 basis-[140px] md:basis-[180px]">
+                                            <CharacterCard character={char} />
+                                        </CarouselItem>
+                                    ))}
+                                </CarouselContent>
+                                <CarouselPrevious className="hidden md:flex -left-3" />
+                                <CarouselNext className="hidden md:flex -right-3" />
+                            </Carousel>
+                        </div>
+                    </section>
                 </div>
             )}
         </div>
-      </ScrollArea>
     </div>
   )
 }
